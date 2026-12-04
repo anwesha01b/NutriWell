@@ -1,0 +1,88 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Brand */
+  --color-forest-50: #f1f6f2;
+  --color-forest-100: #dde9e0;
+  --color-forest-600: #2a7a52; /* chart series */
+  --color-forest-700: #1f4d3a; /* primary */
+  --color-forest-800: #183d2e;
+  --color-forest-900: #122e22;
+  --color-sage-50: #f4f7f3;
+  --color-sage-100: #e6eee6;
+  --color-sage-200: #cfe0d1;
+  --color-sage-300: #b2c9b5;
+  --color-sage-500: #7f9e85;
+
+  /* Neutrals */
+  --color-canvas: #faf8f3; /* warm off-white page */
+  --color-line: #e8e4da; /* card borders */
+  --color-ink: #23272a; /* charcoal text */
+  --color-muted: #686d68;
+  --color-subtle: #8f948e;
+
+  /* Accent & status */
+  --color-amber-600: #c4862f;
+  --color-clay-600: #b4532a;
+  --color-clay-50: #fbf1ec;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-canvas text-ink font-sans text-[14px] leading-relaxed;
+  }
+  input[type='number']::-webkit-inner-spin-button {
+    opacity: 0.4;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 h-9 text-sm font-medium transition-colors
+    disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-600;
+}
+
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full border px-2.5 h-7 text-[13px] font-medium transition-colors cursor-pointer select-none;
+}
+
+@layer components {
+  .card {
+    @apply bg-white border border-line rounded-lg;
+  }
+  .btn-primary {
+    @apply btn bg-forest-700 text-white hover:bg-forest-800;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink border border-line hover:bg-sage-50;
+  }
+  .btn-ghost {
+    @apply btn text-muted hover:text-ink hover:bg-sage-100;
+  }
+  .input {
+    @apply w-full h-9 rounded-md border border-line bg-white px-3 text-sm text-ink placeholder:text-subtle
+      focus:outline-none focus:border-forest-600 focus:ring-2 focus:ring-forest-100;
+  }
+  .input-error {
+    @apply border-clay-600 focus:border-clay-600 focus:ring-clay-50;
+  }
+  .label {
+    @apply block text-[13px] font-medium text-ink mb-1.5;
+  }
+  .chip-off {
+    @apply chip border-line bg-white text-muted hover:border-sage-300;
+  }
+  .chip-on {
+    @apply chip border-forest-700 bg-forest-50 text-forest-700;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide;
+  }
+  .table-head {
+    @apply text-left text-[12px] font-medium text-muted uppercase tracking-wide;
+  }
+}
